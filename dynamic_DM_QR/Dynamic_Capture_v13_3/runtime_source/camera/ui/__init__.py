@@ -1,0 +1,1 @@
+"""OpenCV user interface rendering."""
