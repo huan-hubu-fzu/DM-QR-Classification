@@ -1,0 +1,35 @@
+FP32 FPGA V14 文件作用
+======================
+
+RUN_ALL_SIM_VIVADO_FPGA.bat
+  唯一运行入口；执行导出、HLS、II门禁、Vivado、烧写、802图验证及汇总。
+
+hls/tiny_barcode_fp32_hls.cpp
+  V14计算核心：K9并行、三份窗口读缓存、五路交错累加、原位特征存储和直接Head。
+
+hls/build_hls.tcl、hls/tb_fp32.cpp
+  Vivado HLS 2019.2构建与C仿真，生成本版第一张图逐层黄金探针。
+
+model/export_fp32_hls.py
+  导出锁定权重，将每个3x3卷积核打包成一个288-bit ROM字。
+
+model/fp32_weights.hpp、model/fp32_weight_*.cpp、model/fp32_weight_reader.cpp
+  独立权重bank、声明及K9/Head读取接口。
+
+rtl/tiny_barcode_mk7325fa_jtag_top.sv
+  板级JTAG-AXI顶层、控制/状态/周期/探针寄存器和FP14身份字。
+
+scripts/build_fpga.tcl
+  创建V14工程、综合实现、检查资源与时序并导出bit/ltx。
+
+scripts/program_fpga_802.tcl
+  烧写、预检、第一图逐层自检及802张真实图片运行。
+
+runtime/
+  固定参数、HLS II门禁、CPU golden、图片准备和最终精度/延迟汇总。
+
+constraints/
+  MK7325FA器件时钟及实现约束。
+
+results/
+  日志、报告、临时文件和上板结果统一输出位置。

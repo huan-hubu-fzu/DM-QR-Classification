@@ -1,0 +1,18 @@
+V2.7_FROM_V2.5
+
+Purpose:
+- CPU single-thread speed-only experiment.
+- Keep V2.5 stem_vecq30 and stage2 old_w16.
+- Add optional/default stage3.0 conv->bits split-inner W16 kernel.
+
+Main files changed:
+- csrc/tiny_barcode_native.cpp
+- 03_run_bench.bat
+- 04_run_profile.bat
+- 05_eval_dataset.bat
+- 16_stability_profile_v26_5runs.bat
+- 17_compare_stage3_v26_optional.bat
+
+New env var:
+- TB_STAGE3_CONVBITS_KERNEL=split_inner   default V2.7 experiment
+- TB_STAGE3_CONVBITS_KERNEL=baseline      V2.5 W16 baseline

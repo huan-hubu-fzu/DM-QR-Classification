@@ -1,0 +1,36 @@
+V13.7 802 REAL-FPGA TEST - HOW TO RUN
+=====================================
+1. Extract this whole folder to a simple path, recommended:
+     D:\V13.7_FPGA_802_FULL
+
+2. Connect the XC7K325T board exactly as in the successful V13.6.1 test:
+   - board powered
+   - existing JTAG cable connected
+   - no UART / USB232 / extra data cable required
+
+3. Close any Vivado Hardware Manager session that is currently holding the JTAG target.
+
+4. Double-click exactly one file:
+     00_run\10_RUN_802_FULL.bat
+
+5. The BAT does everything automatically:
+   - verifies the locked model/MEM/RTL hashes
+   - checks Python dependencies
+   - reuses the already validated V13.6.1 BIT/LTX from
+       D:\V13.6.1_fpga\vbuild_v13_5_debug\bitstream
+     when that folder exists
+   - otherwise builds the unchanged design once
+   - preprocesses all 802 images
+   - programs the FPGA
+   - runs all 802 images with the validated JTAG burst order
+   - compares FPGA results with true labels and CPU golden
+   - writes accuracy, confusion matrix, FPGA-vs-CPU mismatch count, logit error, and latency
+
+6. After completion, read:
+     06_results\fpga_802\LATEST_802_SUMMARY.txt
+
+7. The complete timestamped run is in:
+     06_results\fpga_802\YYYYMMDD_HHMMSS\
+
+Do not compare JTAG load/end-to-end time with native C++ inference time.
+For FPGA compute latency, use "FPGA core" latency derived from the 40 MHz cycle counter.

@@ -1,0 +1,84 @@
+# Python caches and local environments
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# IDE and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local data and repeated test-image collections
+**/data/
+**/dataset/
+**/datasets/
+**/01_test_images/
+
+# Vivado, Vitis HLS and simulator generated directories
+**/.Xil/
+**/build/
+**/*.runs/
+**/*.sim/
+**/*.gen/
+**/*.cache/
+**/*.hw/
+**/*.ip_user_files/
+**/ip_user_files/
+**/xsim.dir/
+**/temporary*/
+**/results/
+**/06_results/
+
+# Generated FPGA and simulation artifacts
+*.dcp
+*.bit
+*.bin
+*.ltx
+*.rpx
+*.wdb
+*.wcfg
+*.vcd
+*.jou
+*.str
+*.xpe
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.bc
+*.pb
+*.adb
+*.tlog
+
+# Model weights and large packaged artifacts
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.safetensors
+*.npy
+*.npz
+*.zip
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+*~
+
+# Local secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+

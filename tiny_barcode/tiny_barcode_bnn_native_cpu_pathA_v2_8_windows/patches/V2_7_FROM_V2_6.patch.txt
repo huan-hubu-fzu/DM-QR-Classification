@@ -1,0 +1,1129 @@
+diff -ruN '--exclude=model' '--exclude=build' '--exclude=results' '--exclude=inputs_i8_test' '--exclude=V2_7_FROM_V2_6.patch.txt' /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/00_start_new_result_run.bat /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/00_start_new_result_run.bat
+--- /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/00_start_new_result_run.bat	2026-08-12 08:25:46.000000000 +0000
++++ /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/00_start_new_result_run.bat	2026-08-12 08:52:19.100614529 +0000
+@@ -24,12 +24,13 @@
+ mkdir "%LATEST%\optional_compare"
+ (
+     echo result_run=latest
+-    echo version=pathA_v2_5_stem_vecq30_stage2_old_w16
++    echo version=pathA_v2_7_stem_vecq30_stage2_old_w16_stage3_splitinner
+     echo created_at=%DATE% %TIME%
+     echo project_dir=%CD%
+     echo default_TB_STEM_KERNEL=vecq30
+     echo default_TB_CONVBITS_KERNEL=w16
+     echo default_TB_STAGE2_CONVBITS_KERNEL=old_w16
++    echo default_TB_STAGE3_CONVBITS_KERNEL=split_inner
+ ) > "%LATEST%\logs\run_info.txt"
+ 
+ echo New result dir: %CD%\%LATEST%
+diff -ruN '--exclude=model' '--exclude=build' '--exclude=results' '--exclude=inputs_i8_test' '--exclude=V2_7_FROM_V2_6.patch.txt' /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/03_run_bench.bat /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/03_run_bench.bat
+--- /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/03_run_bench.bat	2026-08-12 08:40:08.000000000 +0000
++++ /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/03_run_bench.bat	2026-08-12 08:51:19.250235002 +0000
+@@ -11,11 +11,11 @@
+ set "MKL_NUM_THREADS=1"
+ set "NUMEXPR_NUM_THREADS=1"
+ 
+-rem V2.6 default: V2.5 stem vecq30 + stage2.0 old W16 + exact vector-mask W16 bridge kernels. Still single-thread AVX2.
++rem V2.7 default: V2.5 stem vecq30 + stage2.0 old W16 + stage3 split-inner W16. Still single-thread AVX2.
+ set "TB_STEM_KERNEL=vecq30"
+ set "TB_CONVBITS_KERNEL=w16"
+ set "TB_STAGE2_CONVBITS_KERNEL=old_w16"
+-set "TB_STAGE3_CONVBITS_KERNEL=baseline"
++set "TB_STAGE3_CONVBITS_KERNEL=split_inner"
+ 
+ set "EXE=build\Release\tiny_barcode_native_bench.exe"
+ set "LOG=%RESULT_DIR%\native_bench.txt"
+diff -ruN '--exclude=model' '--exclude=build' '--exclude=results' '--exclude=inputs_i8_test' '--exclude=V2_7_FROM_V2_6.patch.txt' /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/04_run_profile.bat /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/04_run_profile.bat
+--- /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/04_run_profile.bat	2026-08-12 08:40:08.000000000 +0000
++++ /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/04_run_profile.bat	2026-08-12 08:51:19.250387146 +0000
+@@ -12,7 +12,7 @@
+ set "TB_STEM_KERNEL=vecq30"
+ set "TB_CONVBITS_KERNEL=w16"
+ set "TB_STAGE2_CONVBITS_KERNEL=old_w16"
+-set "TB_STAGE3_CONVBITS_KERNEL=baseline"
++set "TB_STAGE3_CONVBITS_KERNEL=split_inner"
+ 
+ set "EXE=build\Release\tiny_barcode_native_profile.exe"
+ set "LOG=%RESULT_DIR%\native_profile.txt"
+diff -ruN '--exclude=model' '--exclude=build' '--exclude=results' '--exclude=inputs_i8_test' '--exclude=V2_7_FROM_V2_6.patch.txt' /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/05_eval_dataset.bat /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/05_eval_dataset.bat
+--- /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/05_eval_dataset.bat	2026-08-12 08:40:08.000000000 +0000
++++ /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/05_eval_dataset.bat	2026-08-12 08:51:19.250466387 +0000
+@@ -12,7 +12,7 @@
+ set "TB_STEM_KERNEL=vecq30"
+ set "TB_CONVBITS_KERNEL=w16"
+ set "TB_STAGE2_CONVBITS_KERNEL=old_w16"
+-set "TB_STAGE3_CONVBITS_KERNEL=baseline"
++set "TB_STAGE3_CONVBITS_KERNEL=split_inner"
+ 
+ set "EXE=build\Release\tiny_barcode_native_eval.exe"
+ set "LOG=%RESULT_DIR%\native_eval.txt"
+diff -ruN '--exclude=model' '--exclude=build' '--exclude=results' '--exclude=inputs_i8_test' '--exclude=V2_7_FROM_V2_6.patch.txt' /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/14_compare_stem_v26_optional.bat /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/14_compare_stem_v26_optional.bat
+--- /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/14_compare_stem_v26_optional.bat	2026-08-12 08:40:45.000000000 +0000
++++ /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/14_compare_stem_v26_optional.bat	1970-01-01 00:00:00.000000000 +0000
+@@ -1,49 +0,0 @@
+-@echo off
+-setlocal EnableExtensions
+-cd /d "%~dp0"
+-
+-set "RESULT_DIR=results\latest\optional_compare\stem_v26"
+-if not exist "%RESULT_DIR%" mkdir "%RESULT_DIR%"
+-
+-set "PROFILE_EXE=build\Release\tiny_barcode_native_profile.exe"
+-if not exist "%PROFILE_EXE%" (
+-    echo [compare] %PROFILE_EXE% not found. Please run 02_build_msvc.bat first.
+-    exit /b 1
+-)
+-
+-set "OMP_NUM_THREADS=1"
+-set "OPENBLAS_NUM_THREADS=1"
+-set "MKL_NUM_THREADS=1"
+-set "NUMEXPR_NUM_THREADS=1"
+-set "TB_CONVBITS_KERNEL=w16"
+-set "TB_STAGE2_CONVBITS_KERNEL=old_w16"
+-set "TB_STAGE3_CONVBITS_KERNEL=baseline"
+-set "TB_STAGE1_KERNEL=w16"
+-
+-echo [compare] Running V2.6 stem vecq30 default ...
+-set "TB_STEM_KERNEL=vecq30"
+-"%PROFILE_EXE%" 700 > "%RESULT_DIR%\profile_stem_vecq30.txt" 2>&1
+-if errorlevel 1 exit /b %ERRORLEVEL%
+-
+-echo [compare] Running V2.4 stem v1/simple baseline ...
+-set "TB_STEM_KERNEL=v1"
+-"%PROFILE_EXE%" 700 > "%RESULT_DIR%\profile_stem_v1.txt" 2>&1
+-if errorlevel 1 exit /b %ERRORLEVEL%
+-
+-echo [compare] Running old split-border stem optional baseline ...
+-set "TB_STEM_KERNEL=split"
+-"%PROFILE_EXE%" 700 > "%RESULT_DIR%\profile_stem_split.txt" 2>&1
+-if errorlevel 1 exit /b %ERRORLEVEL%
+-
+-echo.
+-echo ========== V2.6 stem vecq30 profile ==========
+-type "%RESULT_DIR%\profile_stem_vecq30.txt"
+-echo.
+-echo ========== V2.4 stem v1/simple profile ==========
+-type "%RESULT_DIR%\profile_stem_v1.txt"
+-echo.
+-echo ========== old split-border stem profile ==========
+-type "%RESULT_DIR%\profile_stem_split.txt"
+-echo.
+-echo [compare] Saved files under %RESULT_DIR%.
+-endlocal
+diff -ruN '--exclude=model' '--exclude=build' '--exclude=results' '--exclude=inputs_i8_test' '--exclude=V2_7_FROM_V2_6.patch.txt' /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/14_compare_stem_v27_optional.bat /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/14_compare_stem_v27_optional.bat
+--- /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/14_compare_stem_v27_optional.bat	1970-01-01 00:00:00.000000000 +0000
++++ /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/14_compare_stem_v27_optional.bat	2026-08-12 08:52:29.179158572 +0000
+@@ -0,0 +1,48 @@
++@echo off
++setlocal EnableExtensions
++cd /d "%~dp0"
++
++set "RESULT_DIR=results\latest\optional_compare\stem_v27"
++if not exist "results\latest" mkdir "results\latest"
++if not exist "results\latest\optional_compare" mkdir "results\latest\optional_compare"
++if not exist "%RESULT_DIR%" mkdir "%RESULT_DIR%"
++
++set "EXE=build\Release\tiny_barcode_native_profile.exe"
++if not exist "%EXE%" (
++    echo [compare] %EXE% not found. Please run 02_build_msvc.bat first.
++    exit /b 1
++)
++
++set "OMP_NUM_THREADS=1"
++set "OPENBLAS_NUM_THREADS=1"
++set "MKL_NUM_THREADS=1"
++set "NUMEXPR_NUM_THREADS=1"
++set "TB_CONVBITS_KERNEL=w16"
++set "TB_STAGE2_CONVBITS_KERNEL=old_w16"
++set "TB_STAGE3_CONVBITS_KERNEL=split_inner"
++set "TB_STAGE1_KERNEL=w16"
++
++echo [compare] Running V2.7 stem vecq30 default with stage3 split-inner ...
++set "TB_STEM_KERNEL=vecq30"
++"%EXE%" 700 > "%RESULT_DIR%\profile_stem_vecq30.txt" 2>&1
++
++echo [compare] Running V2.4/V2.5 stem v1/simple baseline with stage3 split-inner ...
++set "TB_STEM_KERNEL=v1"
++"%EXE%" 700 > "%RESULT_DIR%\profile_stem_v1.txt" 2>&1
++
++echo [compare] Running old split-border stem baseline with stage3 split-inner ...
++set "TB_STEM_KERNEL=split"
++"%EXE%" 700 > "%RESULT_DIR%\profile_stem_split.txt" 2>&1
++
++echo.
++echo ========== V2.7 stem vecq30 profile ==========
++type "%RESULT_DIR%\profile_stem_vecq30.txt"
++echo.
++echo ========== stem v1/simple profile ==========
++type "%RESULT_DIR%\profile_stem_v1.txt"
++echo.
++echo ========== old split-border stem profile ==========
++type "%RESULT_DIR%\profile_stem_split.txt"
++echo.
++echo [compare] Saved files under %RESULT_DIR%.
++endlocal
+diff -ruN '--exclude=model' '--exclude=build' '--exclude=results' '--exclude=inputs_i8_test' '--exclude=V2_7_FROM_V2_6.patch.txt' /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/16_stability_profile_v26_5runs.bat /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/16_stability_profile_v26_5runs.bat
+--- /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/16_stability_profile_v26_5runs.bat	2026-08-12 08:40:08.000000000 +0000
++++ /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/16_stability_profile_v26_5runs.bat	1970-01-01 00:00:00.000000000 +0000
+@@ -1,39 +0,0 @@
+-@echo off
+-setlocal EnableExtensions EnableDelayedExpansion
+-cd /d "%~dp0"
+-
+-set "RESULT_DIR=results\latest\optional_compare\stability_v26_vectormask"
+-if not exist "%RESULT_DIR%" mkdir "%RESULT_DIR%"
+-
+-set "PROFILE_EXE=build\Release\tiny_barcode_native_profile.exe"
+-if not exist "%PROFILE_EXE%" (
+-    echo [stability] %PROFILE_EXE% not found. Please run 02_build_msvc.bat first.
+-    exit /b 1
+-)
+-
+-set "OMP_NUM_THREADS=1"
+-set "OPENBLAS_NUM_THREADS=1"
+-set "MKL_NUM_THREADS=1"
+-set "NUMEXPR_NUM_THREADS=1"
+-set "TB_STEM_KERNEL=vecq30"
+-set "TB_CONVBITS_KERNEL=w16"
+-set "TB_STAGE2_CONVBITS_KERNEL=old_w16"
+-set "TB_STAGE3_CONVBITS_KERNEL=baseline"
+-set "TB_STAGE1_KERNEL=w16"
+-
+-for /L %%i in (1,1,5) do (
+-    echo [stability] Running V2.6 vector-mask profile %%i/5 ...
+-    "%PROFILE_EXE%" 700 > "%RESULT_DIR%\profile_run_%%i.txt" 2>&1
+-    if errorlevel 1 exit /b !ERRORLEVEL!
+-)
+-
+-echo.
+-echo ========== Stability summary: stem_conv, stage2.0 conv->bits, stage3.0 conv->bits, TOTAL ==========
+-for /L %%i in (1,1,5) do (
+-    echo ---- run %%i ----
+-    findstr /C:"Kernel variant" /C:"stem_conv" /C:"stage2.0 conv->bits" /C:"stage3.0 conv->bits" /C:"TOTAL" "%RESULT_DIR%\profile_run_%%i.txt"
+-)
+-
+-echo.
+-echo [stability] Full logs saved under %RESULT_DIR%.
+-endlocal
+diff -ruN '--exclude=model' '--exclude=build' '--exclude=results' '--exclude=inputs_i8_test' '--exclude=V2_7_FROM_V2_6.patch.txt' /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/16_stability_profile_v27_5runs.bat /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/16_stability_profile_v27_5runs.bat
+--- /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/16_stability_profile_v27_5runs.bat	1970-01-01 00:00:00.000000000 +0000
++++ /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/16_stability_profile_v27_5runs.bat	2026-08-12 08:52:29.179303278 +0000
+@@ -0,0 +1,39 @@
++@echo off
++setlocal EnableExtensions EnableDelayedExpansion
++cd /d "%~dp0"
++
++set "RESULT_DIR=results\latest\optional_compare\stability_v27_splitinner"
++if not exist "results\latest" mkdir "results\latest"
++if not exist "results\latest\optional_compare" mkdir "results\latest\optional_compare"
++if not exist "%RESULT_DIR%" mkdir "%RESULT_DIR%"
++
++set "EXE=build\Release\tiny_barcode_native_profile.exe"
++if not exist "%EXE%" (
++    echo [stability] %EXE% not found. Please run 02_build_msvc.bat first.
++    exit /b 1
++)
++
++set "OMP_NUM_THREADS=1"
++set "OPENBLAS_NUM_THREADS=1"
++set "MKL_NUM_THREADS=1"
++set "NUMEXPR_NUM_THREADS=1"
++set "TB_STEM_KERNEL=vecq30"
++set "TB_CONVBITS_KERNEL=w16"
++set "TB_STAGE2_CONVBITS_KERNEL=old_w16"
++set "TB_STAGE3_CONVBITS_KERNEL=split_inner"
++set "TB_STAGE1_KERNEL=w16"
++
++for /L %%i in (1,1,5) do (
++    echo [stability] Running V2.7 split-inner profile %%i/5 ...
++    "%EXE%" 700 > "%RESULT_DIR%\profile_run_%%i.txt" 2>&1
++)
++
++echo.
++echo ========== Stability summary: stem_conv, stage2.0 conv-^>bits, stage3.0 conv-^>bits, TOTAL ==========
++for /L %%i in (1,1,5) do (
++    echo ---- run %%i ----
++    findstr /C:"Kernel variant" /C:"stem_conv" /C:"stage2.0 conv->bits" /C:"stage3.0 conv->bits" /C:"TOTAL" "%RESULT_DIR%\profile_run_%%i.txt"
++)
++echo.
++echo [stability] Full logs saved under %RESULT_DIR%.
++endlocal
+diff -ruN '--exclude=model' '--exclude=build' '--exclude=results' '--exclude=inputs_i8_test' '--exclude=V2_7_FROM_V2_6.patch.txt' /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/17_compare_stage3_v26_optional.bat /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/17_compare_stage3_v26_optional.bat
+--- /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/17_compare_stage3_v26_optional.bat	2026-08-12 08:40:08.000000000 +0000
++++ /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/17_compare_stage3_v26_optional.bat	1970-01-01 00:00:00.000000000 +0000
+@@ -1,41 +0,0 @@
+-@echo off
+-setlocal EnableExtensions
+-cd /d "%~dp0"
+-
+-set "RESULT_DIR=results\latest\optional_compare\stage3_v26"
+-if not exist "%RESULT_DIR%" mkdir "%RESULT_DIR%"
+-
+-set "PROFILE_EXE=build\Release\tiny_barcode_native_profile.exe"
+-if not exist "%PROFILE_EXE%" (
+-    echo [compare] %PROFILE_EXE% not found. Please run 02_build_msvc.bat first.
+-    exit /b 1
+-)
+-
+-set "OMP_NUM_THREADS=1"
+-set "OPENBLAS_NUM_THREADS=1"
+-set "MKL_NUM_THREADS=1"
+-set "NUMEXPR_NUM_THREADS=1"
+-set "TB_STEM_KERNEL=vecq30"
+-set "TB_CONVBITS_KERNEL=w16"
+-set "TB_STAGE2_CONVBITS_KERNEL=old_w16"
+-set "TB_STAGE1_KERNEL=w16"
+-
+-echo [compare] Running V2.6 stage3 baseline W16 with vector-mask helper ...
+-set "TB_STAGE3_CONVBITS_KERNEL=baseline"
+-"%PROFILE_EXE%" 700 > "%RESULT_DIR%\profile_stage3_baseline.txt" 2>&1
+-if errorlevel 1 exit /b %ERRORLEVEL%
+-
+-echo [compare] Running optional stage3 split-inner W16 experiment ...
+-set "TB_STAGE3_CONVBITS_KERNEL=split_inner"
+-"%PROFILE_EXE%" 700 > "%RESULT_DIR%\profile_stage3_splitinner.txt" 2>&1
+-if errorlevel 1 exit /b %ERRORLEVEL%
+-
+-echo.
+-echo ========== V2.6 stage3 baseline/vector-mask profile ==========
+-type "%RESULT_DIR%\profile_stage3_baseline.txt"
+-echo.
+-echo ========== optional stage3 split-inner profile ==========
+-type "%RESULT_DIR%\profile_stage3_splitinner.txt"
+-echo.
+-echo [compare] Saved files under %RESULT_DIR%.
+-endlocal
+diff -ruN '--exclude=model' '--exclude=build' '--exclude=results' '--exclude=inputs_i8_test' '--exclude=V2_7_FROM_V2_6.patch.txt' /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/17_compare_stage3_v27_optional.bat /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/17_compare_stage3_v27_optional.bat
+--- /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/17_compare_stage3_v27_optional.bat	1970-01-01 00:00:00.000000000 +0000
++++ /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/17_compare_stage3_v27_optional.bat	2026-08-12 08:52:29.179433987 +0000
+@@ -0,0 +1,41 @@
++@echo off
++setlocal EnableExtensions
++cd /d "%~dp0"
++
++set "RESULT_DIR=results\latest\optional_compare\stage3_v27"
++if not exist "results\latest" mkdir "results\latest"
++if not exist "results\latest\optional_compare" mkdir "results\latest\optional_compare"
++if not exist "%RESULT_DIR%" mkdir "%RESULT_DIR%"
++
++set "EXE=build\Release\tiny_barcode_native_profile.exe"
++if not exist "%EXE%" (
++    echo [compare] %EXE% not found. Please run 02_build_msvc.bat first.
++    exit /b 1
++)
++
++set "OMP_NUM_THREADS=1"
++set "OPENBLAS_NUM_THREADS=1"
++set "MKL_NUM_THREADS=1"
++set "NUMEXPR_NUM_THREADS=1"
++set "TB_STEM_KERNEL=vecq30"
++set "TB_CONVBITS_KERNEL=w16"
++set "TB_STAGE2_CONVBITS_KERNEL=old_w16"
++set "TB_STAGE1_KERNEL=w16"
++
++echo [compare] Running V2.7 default stage3 split-inner W16 ...
++set "TB_STAGE3_CONVBITS_KERNEL=split_inner"
++"%EXE%" 700 > "%RESULT_DIR%\profile_stage3_splitinner.txt" 2>&1
++
++echo [compare] Running V2.6 baseline/vector-mask stage3 W16 ...
++set "TB_STAGE3_CONVBITS_KERNEL=baseline"
++"%EXE%" 700 > "%RESULT_DIR%\profile_stage3_baseline.txt" 2>&1
++
++echo.
++echo ========== V2.7 stage3 split-inner profile ==========
++type "%RESULT_DIR%\profile_stage3_splitinner.txt"
++echo.
++echo ========== V2.6 baseline/vector-mask profile ==========
++type "%RESULT_DIR%\profile_stage3_baseline.txt"
++echo.
++echo [compare] Saved files under %RESULT_DIR%.
++endlocal
+diff -ruN '--exclude=model' '--exclude=build' '--exclude=results' '--exclude=inputs_i8_test' '--exclude=V2_7_FROM_V2_6.patch.txt' /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/18_compare_stage3_v27_5runs_optional.bat /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/18_compare_stage3_v27_5runs_optional.bat
+--- /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/18_compare_stage3_v27_5runs_optional.bat	1970-01-01 00:00:00.000000000 +0000
++++ /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/18_compare_stage3_v27_5runs_optional.bat	2026-08-12 08:53:38.950846070 +0000
+@@ -0,0 +1,45 @@
++@echo off
++setlocal EnableExtensions EnableDelayedExpansion
++cd /d "%~dp0"
++
++set "RESULT_DIR=results\latest\optional_compare\stage3_v27_5runs"
++if not exist "results\latest" mkdir "results\latest"
++if not exist "results\latest\optional_compare" mkdir "results\latest\optional_compare"
++if not exist "%RESULT_DIR%" mkdir "%RESULT_DIR%"
++
++set "EXE=build\Release\tiny_barcode_native_profile.exe"
++if not exist "%EXE%" (
++    echo [compare] %EXE% not found. Please run 02_build_msvc.bat first.
++    exit /b 1
++)
++
++set "OMP_NUM_THREADS=1"
++set "OPENBLAS_NUM_THREADS=1"
++set "MKL_NUM_THREADS=1"
++set "NUMEXPR_NUM_THREADS=1"
++set "TB_STEM_KERNEL=vecq30"
++set "TB_CONVBITS_KERNEL=w16"
++set "TB_STAGE2_CONVBITS_KERNEL=old_w16"
++set "TB_STAGE1_KERNEL=w16"
++
++for /L %%i in (1,1,5) do (
++    echo [compare] Running split-inner %%i/5 ...
++    set "TB_STAGE3_CONVBITS_KERNEL=split_inner"
++    "%EXE%" 700 > "%RESULT_DIR%\profile_splitinner_run_%%i.txt" 2>&1
++
++    echo [compare] Running baseline %%i/5 ...
++    set "TB_STAGE3_CONVBITS_KERNEL=baseline"
++    "%EXE%" 700 > "%RESULT_DIR%\profile_baseline_run_%%i.txt" 2>&1
++)
++
++echo.
++echo ========== V2.7 repeated A/B summary ==========
++for /L %%i in (1,1,5) do (
++    echo ---- split-inner run %%i ----
++    findstr /C:"Kernel variant" /C:"stage3.0 conv->bits" /C:"TOTAL" "%RESULT_DIR%\profile_splitinner_run_%%i.txt"
++    echo ---- baseline run %%i ----
++    findstr /C:"Kernel variant" /C:"stage3.0 conv->bits" /C:"TOTAL" "%RESULT_DIR%\profile_baseline_run_%%i.txt"
++)
++echo.
++echo [compare] Full logs saved under %RESULT_DIR%.
++endlocal
+diff -ruN '--exclude=model' '--exclude=build' '--exclude=results' '--exclude=inputs_i8_test' '--exclude=V2_7_FROM_V2_6.patch.txt' /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/CMakeLists.txt /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/CMakeLists.txt
+--- /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/CMakeLists.txt	2026-08-12 08:37:45.000000000 +0000
++++ /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/CMakeLists.txt	2026-08-12 08:50:41.111430374 +0000
+@@ -1,5 +1,5 @@
+ cmake_minimum_required(VERSION 3.16)
+-project(tiny_barcode_bnn_native_cpu_pathA_v2_6_windows LANGUAGES CXX)
++project(tiny_barcode_bnn_native_cpu_pathA_v2_7_windows LANGUAGES CXX)
+ 
+ set(CMAKE_CXX_STANDARD 17)
+ set(CMAKE_CXX_STANDARD_REQUIRED ON)
+diff -ruN '--exclude=model' '--exclude=build' '--exclude=results' '--exclude=inputs_i8_test' '--exclude=V2_7_FROM_V2_6.patch.txt' /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/README_FILES_V2_6.txt /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/README_FILES_V2_6.txt
+--- /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/README_FILES_V2_6.txt	2026-08-12 08:40:45.000000000 +0000
++++ /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/README_FILES_V2_6.txt	1970-01-01 00:00:00.000000000 +0000
+@@ -1,32 +0,0 @@
+-tiny_barcode_bnn_native_cpu_pathA_v2_6_windows file guide
+-
+-Main one-click scripts:
+-- 06_run_all_with_new_results.bat: full run; starts a fresh results/latest folder, exports params, prepares test bins, builds MSVC Release x64, runs bench/profile/eval.
+-- 03_run_bench.bat: single-image repeated speed benchmark.
+-- 04_run_profile.bat: layer-by-layer single-thread speed profile.
+-- 05_eval_dataset.bat: dataset eval and CSV prediction output.
+-
+-V2.6 speed comparison scripts:
+-- 16_stability_profile_v26_5runs.bat: runs 5 profile repeats using V2.6 default vector-mask W16 bridge path.
+-- 17_compare_stage3_v26_optional.bat: compares V2.6 stage3 baseline/vector-mask path against optional split-inner stage3 experiment.
+-- 14_compare_stem_v26_optional.bat: keeps the V2.5 stem comparison, but under V2.6 default convbits settings.
+-
+-Core source files:
+-- csrc/tiny_barcode_native.cpp: native C++ inference kernels. V2.6 adds exact AVX2 vectorized mask creation for W16 conv->bits bridge kernels.
+-- csrc/tiny_barcode_native.h: public native result/profile API.
+-- csrc/bench_native.cpp: benchmark executable entry.
+-- csrc/profile_native.cpp: layer profile executable entry.
+-- csrc/eval_bin_dataset.cpp: dataset eval executable entry.
+-
+-Model/export files:
+-- model/best_bnn_qat.pth: checkpoint used by export script.
+-- tools/export_params_from_pth.py: exports generated/tiny_barcode_native_params.h.
+-- generated/tiny_barcode_native_params.h: generated static parameter header.
+-- tools/make_i8_bins.py: converts test images to inputs_i8_test/*.bin.
+-
+-Output folders:
+-- build/: MSVC build output folder.
+-- inputs_i8_test/: generated int8 input bins.
+-- results/latest/main/: main bench/profile/eval outputs.
+-- results/latest/logs/: export/build/input conversion logs.
+-- results/latest/optional_compare/: optional comparison outputs.
+diff -ruN '--exclude=model' '--exclude=build' '--exclude=results' '--exclude=inputs_i8_test' '--exclude=V2_7_FROM_V2_6.patch.txt' /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/README_FILES_V2_7.txt /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/README_FILES_V2_7.txt
+--- /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/README_FILES_V2_7.txt	1970-01-01 00:00:00.000000000 +0000
++++ /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/README_FILES_V2_7.txt	2026-08-12 08:54:40.093139045 +0000
+@@ -0,0 +1,83 @@
++tiny_barcode_bnn_native_cpu_pathA_v2_7_windows 文件说明
++
++主流程脚本：
++- 06_run_all_with_new_results.bat
++  一键完整流程：新建 results/latest，导出参数，转换测试集输入，MSVC Release x64 编译，运行 bench/profile/eval。
++- 00_start_new_result_run.bat
++  创建新的 results/latest，并把旧 latest 自动归档成 results/latest_时间戳。
++- 00_export_pathA_params_from_pth.bat
++  从 model/best_bnn_qat.pth 导出 generated/tiny_barcode_native_params.h。
++- 01_prepare_inputs_i8.bat
++  把 data/test 下的测试图片转换为 inputs_i8_test/*.bin。
++- 02_build_msvc.bat
++  使用 CMake + MSVC 编译 Release x64，可生成三个 exe。
++- 03_run_bench.bat
++  单图重复测速，默认 V2.7 kernel：stem_vecq30 + stage2 old_w16 + stage3 split_inner。
++- 04_run_profile.bat
++  分层测速，默认 V2.7 kernel。
++- 05_eval_dataset.bat
++  测试集 eval，默认 V2.7 kernel，并输出 CSV。
++
++V2.7 专项测速脚本：
++- 14_compare_stem_v27_optional.bat
++  在 V2.7 默认 stage3 split_inner 下，对比 stem_vecq30、stem_v1/simple、stem_split。
++- 16_stability_profile_v27_5runs.bat
++  连续 5 次运行 V2.7 默认 profile，用来观察真实稳定性。
++- 17_compare_stage3_v27_optional.bat
++  对比 V2.7 默认 stage3 split_inner 和 V2.6 baseline/vector-mask stage3。
++- 18_compare_stage3_v27_5runs_optional.bat
++  交替运行 split_inner 与 baseline 各 5 次，用来排除单次运行波动。
++
++历史/可选对比脚本：
++- 07_compare_stage1_kernels.bat
++  stage1 kernel 对比，通常不是当前优先方向。
++- 08_check_logits_consistency.bat
++  检查不同 kernel 路径下 deterministic logits 是否一致。
++- 09_compare_convbits_optional.bat
++  conv->bits 历史 kernel 对比。
++- 10_compare_stem_optional.bat
++  早期 stem 对比脚本，建议优先用 14_compare_stem_v27_optional.bat。
++- 11_compare_stage2_convbits_optional.bat
++  stage2.0 conv->bits 早期对比。
++- 12_stability_profile_oldw16_5runs.bat
++  旧 old_w16 稳定性脚本，保留作历史对照。
++- 13_compare_stage2_oldw16_vs_xreuse_v24_optional.bat
++  V2.4 时期 stage2 old_w16 与 xreuse 对比，保留作历史对照。
++
++核心源码：
++- csrc/tiny_barcode_native.cpp
++  native C++ 推理核心。V2.7 的主要改动在这里：把 V2.6 可选的 stage3 split_inner W16 路径升为默认。
++- csrc/tiny_barcode_native.h
++  native 推理和 profile API。
++- csrc/bench_native.cpp
++  tiny_barcode_native_bench.exe 入口。
++- csrc/profile_native.cpp
++  tiny_barcode_native_profile.exe 入口。
++- csrc/eval_bin_dataset.cpp
++  tiny_barcode_native_eval.exe 入口。
++
++模型与参数：
++- model/best_bnn_qat.pth
++  当前 checkpoint。
++- tools/export_params_from_pth.py
++  checkpoint 到 C++ header 的导出脚本。
++- generated/tiny_barcode_native_params.h
++  已生成的静态参数头文件。
++- tools/make_i8_bins.py
++  测试图片转 int8 bin 的脚本。
++
++输出目录：
++- build/
++  CMake/MSVC 编译产物。
++- inputs_i8_test/
++  测试集 int8 输入 bin。
++- results/latest/main/
++  主流程 bench/profile/eval 输出。
++- results/latest/logs/
++  导出、输入转换、编译日志。
++- results/latest/optional_compare/
++  可选对比脚本输出。
++
++Patch 文件：
++- patches/V2_7_FROM_V2_6.patch.txt
++  记录 V2.7 相对 V2.6 的主要改动，方便后续回看或人工合并。
+diff -ruN '--exclude=model' '--exclude=build' '--exclude=results' '--exclude=inputs_i8_test' '--exclude=V2_7_FROM_V2_6.patch.txt' /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/README_NATIVE_CPU_PATHA_V2_6_WINDOWS.md /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/README_NATIVE_CPU_PATHA_V2_6_WINDOWS.md
+--- /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/README_NATIVE_CPU_PATHA_V2_6_WINDOWS.md	2026-08-12 08:40:08.000000000 +0000
++++ /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/README_NATIVE_CPU_PATHA_V2_6_WINDOWS.md	1970-01-01 00:00:00.000000000 +0000
+@@ -1,333 +0,0 @@
+-# tiny_barcode BNN native CPU Path-A V2.6 Windows
+-
+-## 版本定位
+-
+-V2.6 是基于你上传的 V2.4 完整源码包生成的下一版优化包。
+-
+-这版遵守前面确定的结论：
+-
+-- `stage2.0 conv->bits` **继续默认使用 old W16**，不再默认使用 xreuse。
+-- 优化重点转向 `stem_conv`。
+-- 不改变模型结构，不改变权重，不改变 INT8+BNN 混合精度路径。
+-- 仍然是单线程 native C++ / AVX2 / MSVC Release x64。
+-- 算子仍然是 FPGA 友好的直接 `INT8 3x3 MAC + fixed-point requant + W1A1 XNOR-popcount`，没有 SE、attention、动态复杂模块。
+-
+-## V2.6 默认 kernel
+-
+-默认运行脚本使用：
+-
+-```bat
+-set "TB_STEM_KERNEL=vecq30"
+-set "TB_CONVBITS_KERNEL=w16"
+-set "TB_STAGE2_CONVBITS_KERNEL=old_w16"
+-```
+-
+-运行时应显示类似：
+-
+-```text
+-AVX2 pathA_v2_6_stem_vecq30_stage2_old_w16_singlethread
+-```
+-
+-## 核心改动
+-
+-### 1. 新增 stem_vecq30 kernel
+-
+-文件：
+-
+-```text
+-csrc\tiny_barcode_native.cpp
+-```
+-
+-新增函数：
+-
+-```cpp
+-conv3x3_s8chw_to_u8hwc_stem32_vecq30(...)
+-```
+-
+-它和 V2.4 的 `stem_v1/simple` 做完全相同的计算：
+-
+-```text
+-input int8 image -> 3x3 INT8 MAC -> q30 fixed-point requant -> uint8 HWC stem output
+-```
+-
+-不同点只是 CPU 实现方式：V2.6 把 stem 最后 32 个输出通道的 q30 requant 部分改成 AVX2 分组计算，减少 scalar 64-bit requant 的开销。
+-
+-这不是模型格式变化，权重仍然是 INT8，激活仍然是 INT8/uint8，部署到 FPGA 时仍然可以按普通 fixed-point requant 逻辑实现。
+-
+-### 2. 保留 V2.4 stem_v1 baseline
+-
+-如果 V2.6 的 `vecq30` 在你的 Windows/MSVC 环境下没有收益，可以直接切回：
+-
+-```bat
+-set "TB_STEM_KERNEL=v1"
+-```
+-
+-运行时应显示：
+-
+-```text
+-AVX2 pathA_v2_6_stem_v1_stage2_old_w16_singlethread
+-```
+-
+-### 3. 保留 split-border stem 可选对比
+-
+-```bat
+-set "TB_STEM_KERNEL=split"
+-```
+-
+-这条路径只是保留用于对照。V2.4 的实测里它比 `v1/simple` 慢，所以不作为默认。
+-
+-## 推荐运行顺序
+-
+-解压后进入目录：
+-
+-```bat
+-cd /d D:\tiny_barcode\tiny_barcode_bnn_native_cpu_pathA_v2_6_windows
+-```
+-
+-先跑主流程：
+-
+-```bat
+-06_run_all_with_new_results.bat
+-```
+-
+-然后跑 V2.6 stem 专项对比：
+-
+-```bat
+-14_compare_stem_v26_optional.bat
+-```
+-
+-最后跑 V2.6 稳定性测试：
+-
+-```bat
+-15_stability_profile_v26_5runs.bat
+-```
+-
+-## 重点看哪些结果
+-
+-主流程结果：
+-
+-```text
+-results\latest\main\native_bench.txt
+-results\latest\main\native_profile.txt
+-results\latest\main\native_eval.txt
+-results\latest\main\native_eval_predictions.csv
+-```
+-
+-V2.6 stem 对比：
+-
+-```text
+-results\latest\optional_compare\stem_v26\profile_stem_vecq30.txt
+-results\latest\optional_compare\stem_v26\profile_stem_v1.txt
+-results\latest\optional_compare\stem_v26\profile_stem_split.txt
+-```
+-
+-V2.6 稳定性测试：
+-
+-```text
+-results\latest\optional_compare\stability_v26_vecq30\profile_run_1.txt
+-results\latest\optional_compare\stability_v26_vecq30\profile_run_2.txt
+-results\latest\optional_compare\stability_v26_vecq30\profile_run_3.txt
+-results\latest\optional_compare\stability_v26_vecq30\profile_run_4.txt
+-results\latest\optional_compare\stability_v26_vecq30\profile_run_5.txt
+-```
+-
+-重点比较：
+-
+-```text
+-stem_conv
+-stage2.0 conv->bits
+-TOTAL
+-Accuracy
+-```
+-
+-## 判断标准
+-
+-如果 `14_compare_stem_v26_optional.bat` 中：
+-
+-```text
+-stem_vecq30 的 stem_conv 和 TOTAL 都低于 stem_v1
+-```
+-
+-则 V2.6 可以作为新的正式 baseline。
+-
+-如果 `stem_vecq30` 只降低 `stem_conv`，但 `TOTAL` 没降，说明这版优化被其他层波动抵消，需要多看 `15_stability_profile_v26_5runs.bat`。
+-
+-如果 `stem_vecq30` 比 `stem_v1` 慢，则下一版应回退默认 stem 为 `v1`，V2.6 只作为一次 stem requant 实验记录。
+-
+-## 文件说明
+-
+-```text
+-00_start_new_result_run.bat
+-```
+-创建新的 `results\latest` 结果目录，并归档旧的 latest。
+-
+-```text
+-00_export_pathA_params_from_pth.bat
+-```
+-从 `model\best_bnn_qat.pth` 导出 native C++ header 参数。
+-
+-```text
+-01_prepare_inputs_i8.bat
+-```
+-把 `data\test` 下的图片转成 `inputs_i8_test` 二进制输入。
+-
+-```text
+-02_build_msvc.bat
+-```
+-用 MSVC Release x64 + AVX2 编译 native C++ 程序。
+-
+-```text
+-03_run_bench.bat
+-```
+-跑单张重复测速，默认使用 V2.6 `stem_vecq30 + stage2 old W16`。
+-
+-```text
+-04_run_profile.bat
+-```
+-跑逐层 profile，默认使用 V2.6 `stem_vecq30 + stage2 old W16`。
+-
+-```text
+-05_eval_dataset.bat
+-```
+-跑测试集 eval，默认使用 V2.6 `stem_vecq30 + stage2 old W16`。
+-
+-```text
+-06_run_all_with_new_results.bat
+-```
+-完整主流程：建结果目录、导出参数、准备输入、编译、bench、profile、eval。
+-
+-```text
+-07_compare_stage1_kernels.bat
+-```
+-保留的 stage1 兼容对比脚本。
+-
+-```text
+-08_check_logits_consistency.bat
+-```
+-检查不同 kernel 路径 logits 是否一致。
+-
+-```text
+-09_compare_convbits_optional.bat
+-```
+-保留的 convbits 综合对比脚本。
+-
+-```text
+-10_compare_stem_optional.bat
+-```
+-保留的旧 stem 对比脚本。
+-
+-```text
+-11_compare_stage2_convbits_optional.bat
+-```
+-保留的 stage2.0 old W16 vs xreuse 对比脚本。
+-
+-```text
+-12_stability_profile_oldw16_5runs.bat
+-```
+-保留的 V2.4 old W16 稳定性脚本。
+-
+-```text
+-13_compare_stage2_oldw16_vs_xreuse_v24_optional.bat
+-```
+-保留的 V2.4 stage2 对比脚本。
+-
+-```text
+-14_compare_stem_v26_optional.bat
+-```
+-新增。专门比较 V2.6 `stem_vecq30`、V2.4 `stem_v1/simple`、旧 `stem_split`。
+-
+-```text
+-15_stability_profile_v26_5runs.bat
+-```
+-新增。连续 5 次跑 V2.6 默认 profile，判断稳定性。
+-
+-```text
+-csrc\tiny_barcode_native.cpp
+-```
+-核心 native C++ 推理代码。V2.6 的主要修改在这里。
+-
+-```text
+-csrc\tiny_barcode_native.h
+-```
+-native 推理接口定义。
+-
+-```text
+-csrc\bench_native.cpp
+-```
+-单张重复测速程序。
+-
+-```text
+-csrc\profile_native.cpp
+-```
+-逐层 profile 程序。
+-
+-```text
+-csrc\eval_bin_dataset.cpp
+-```
+-测试集评估程序。
+-
+-```text
+-tools\export_params_from_pth.py
+-```
+-从 PyTorch checkpoint 导出 C++ 参数。
+-
+-```text
+-tools\make_i8_bins.py
+-```
+-图片转 int8 bin 输入。
+-
+-```text
+-model\
+-```
+-放 checkpoint。
+-
+-```text
+-data\test\
+-```
+-放测试图片。
+-
+-```text
+-results\
+-```
+-放每次运行结果。
+-
+-```text
+-build\
+-```
+-放 MSVC 编译输出。
+-
+-
+-## V2.6 speed-only change
+-
+-V2.6 keeps the V2.5 speed baseline unchanged for the early layers:
+-
+-```bat
+-set "TB_STEM_KERNEL=vecq30"
+-set "TB_CONVBITS_KERNEL=w16"
+-set "TB_STAGE2_CONVBITS_KERNEL=old_w16"
+-```
+-
+-The new experiment is only for `stage3.0 conv->bits`:
+-
+-```bat
+-set "TB_STAGE3_CONVBITS_KERNEL=baseline"
+-```
+-
+-`baseline` keeps the V2.5 stage3 pixel schedule, but V2.6 changes the exact mask creation used by W16 conv→bits kernels: instead of doing eight scalar horizontal reductions and eight scalar threshold branches, it reduces eight AVX2 accumulators into one vector and uses vector compare + movemask. The arithmetic is still exactly INT8 3x3 MAC, accumulator threshold compare, and direct uint64 bit packing. It does not add SE, attention, im2col, dynamic routing, or any FPGA-unfriendly model component.
+-
+-Useful scripts:
+-
+-```bat
+-06_run_all_with_new_results.bat
+-16_stability_profile_v26_5runs.bat
+-17_compare_stage3_v26_optional.bat
+-```
+-
+-If `17_compare_stage3_v26_optional.bat` shows optional `split_inner` faster on your Windows/MSVC CPU, you can switch this value manually, but the packaged default is the safer baseline/vector-mask path:
+-
+-```bat
+-set "TB_STAGE3_CONVBITS_KERNEL=baseline"
+-```
+-
+-
+-Implementation note: `csrc/tiny_barcode_native.cpp` adds `make_mask8_from_sum256_avx2`, which keeps the exact `acc >= threshold` condition but avoids repeated scalar `hsum256_epi32(...)` calls in W16 bridge kernels.
+diff -ruN '--exclude=model' '--exclude=build' '--exclude=results' '--exclude=inputs_i8_test' '--exclude=V2_7_FROM_V2_6.patch.txt' /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/README_NATIVE_CPU_PATHA_V2_7_WINDOWS.md /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/README_NATIVE_CPU_PATHA_V2_7_WINDOWS.md
+--- /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/README_NATIVE_CPU_PATHA_V2_7_WINDOWS.md	1970-01-01 00:00:00.000000000 +0000
++++ /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/README_NATIVE_CPU_PATHA_V2_7_WINDOWS.md	2026-08-12 08:53:39.791645887 +0000
+@@ -0,0 +1,168 @@
++# tiny_barcode BNN native CPU Path-A V2.7 Windows
++
++## 版本定位
++
++V2.7 是基于 V2.6 的 **CPU 单线程速度专项版**。
++
++V2.6 已经通过 AVX2 vector-mask 收尾，把 `stage2.0 conv->bits` 和 `stage3.0 conv->bits` 的耗时明显压低。你的 V2.6 可选对比里，`stage3 split-inner` 比 baseline/vector-mask 的 TOTAL 更低，因此 V2.7 把这个可选路径升为默认。
++
++V2.7 不处理精度恢复；这版只关注 CPU native 单线程速度。
++
++## V2.7 默认 kernel
++
++主流程脚本默认设置为：
++
++```bat
++set "TB_STEM_KERNEL=vecq30"
++set "TB_CONVBITS_KERNEL=w16"
++set "TB_STAGE2_CONVBITS_KERNEL=old_w16"
++set "TB_STAGE3_CONVBITS_KERNEL=split_inner"
++```
++
++运行时应该显示类似：
++
++```text
++AVX2 pathA_v2_7_stem_vecq30_stage2_old_w16_stage3_splitinner_singlethread
++```
++
++## 核心变化
++
++### 1. stage3 split-inner 升为默认
++
++V2.6 默认是：
++
++```bat
++set "TB_STAGE3_CONVBITS_KERNEL=baseline"
++```
++
++V2.7 默认改为：
++
++```bat
++set "TB_STAGE3_CONVBITS_KERNEL=split_inner"
++```
++
++对应代码路径仍然是：
++
++```text
++INT8 3x3 MAC -> int32 accumulator -> accumulator threshold compare -> packed bit activation
++```
++
++`split_inner` 只是 CPU 实现层面的循环组织优化：把 16x16 stage3 输出中的普通 interior pixels 和边界 pixels 分开处理，减少每个输出点上的 padding/boundary 判断。它没有改变模型结构、权重、阈值、量化方式或输出格式。
++
++### 2. 仍然保留 V2.6 baseline/vector-mask
++
++需要回退或对比时，直接设置：
++
++```bat
++set "TB_STAGE3_CONVBITS_KERNEL=baseline"
++```
++
++或者运行：
++
++```bat
++17_compare_stage3_v27_optional.bat
++```
++
++它会在同一次环境里对比：
++
++```text
++V2.7 default stage3 split_inner
++V2.6 baseline/vector-mask stage3
++```
++
++### 3. FPGA 友好性没有变化
++
++V2.7 没有引入这些不可取结构：
++
++```text
++SE / attention / dynamic branch / im2col 大缓存展开 / 多线程 / batch 偷速度 / 浮点替代 / 模型结构变化
++```
++
++FPGA 视角下，算子仍然是固定形状的：
++
++```text
++INT8 卷积 MAC
++定点 requant 或 accumulator threshold
++W1A1 XNOR-popcount
++bit pack
++pooling
++FC
++```
++
++所以这版属于 CPU kernel 写法优化，不属于 FPGA 不友好的网络设计变化。
++
++## 推荐运行顺序
++
++```bat
++cd /d D:\tiny_barcode\tiny_barcode_bnn_native_cpu_pathA_v2_7_windows
++06_run_all_with_new_results.bat
++16_stability_profile_v27_5runs.bat
++17_compare_stage3_v27_optional.bat
++18_compare_stage3_v27_5runs_optional.bat
++```
++
++如果你还想确认 stem 仍然是最佳默认：
++
++```bat
++14_compare_stem_v27_optional.bat
++```
++
++## 重点看哪些结果
++
++主流程：
++
++```text
++results\latest\main\native_bench.txt
++results\latest\main\native_profile.txt
++results\latest\main\native_eval.txt
++```
++
++V2.7 稳定性：
++
++```text
++results\latest\optional_compare\stability_v27_splitinner\profile_run_1.txt
++results\latest\optional_compare\stability_v27_splitinner\profile_run_2.txt
++results\latest\optional_compare\stability_v27_splitinner\profile_run_3.txt
++results\latest\optional_compare\stability_v27_splitinner\profile_run_4.txt
++results\latest\optional_compare\stability_v27_splitinner\profile_run_5.txt
++```
++
++stage3 对比：
++
++```text
++results\latest\optional_compare\stage3_v27\profile_stage3_splitinner.txt
++results\latest\optional_compare\stage3_v27\profile_stage3_baseline.txt
++results\latest\optional_compare\stage3_v27_5runs\profile_splitinner_run_1.txt ... profile_splitinner_run_5.txt
++results\latest\optional_compare\stage3_v27_5runs\profile_baseline_run_1.txt ... profile_baseline_run_5.txt
++```
++
++## 判断标准
++
++如果 V2.7 默认 profile 结果接近或优于你 V2.6 可选 split-inner 的结果：
++
++```text
++TOTAL ≈ 3.75 ~ 3.78 ms/image
++stage3.0 conv->bits ≈ 0.58 ~ 0.59 ms/image
++```
++
++那么 V2.7 可以作为新的正式速度 baseline。
++
++如果 V2.7 默认比 V2.6 baseline/vector-mask 更慢，则说明上次 split-inner 的优势可能是波动；这种情况下可以把主脚本里的：
++
++```bat
++set "TB_STAGE3_CONVBITS_KERNEL=split_inner"
++```
++
++改回：
++
++```bat
++set "TB_STAGE3_CONVBITS_KERNEL=baseline"
++```
++
++## 文件说明
++
++更细的文件用途请看：
++
++```text
++README_FILES_V2_7.txt
++```
+diff -ruN '--exclude=model' '--exclude=build' '--exclude=results' '--exclude=inputs_i8_test' '--exclude=V2_7_FROM_V2_6.patch.txt' /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/VERSION.txt /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/VERSION.txt
+--- /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/VERSION.txt	2026-08-12 08:37:04.000000000 +0000
++++ /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/VERSION.txt	2026-08-12 08:50:41.114571078 +0000
+@@ -1 +1,2 @@
+-tiny_barcode_bnn_native_cpu_pathA_v2_6_windows
++pathA_v2_7_windows
++CPU single-thread speed focus. Default: stem_vecq30 + stage2 old_w16 + stage3 split_inner W16.
+diff -ruN '--exclude=model' '--exclude=build' '--exclude=results' '--exclude=inputs_i8_test' '--exclude=V2_7_FROM_V2_6.patch.txt' /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/csrc/tiny_barcode_native.cpp /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/csrc/tiny_barcode_native.cpp
+--- /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/csrc/tiny_barcode_native.cpp	2026-08-12 08:40:08.000000000 +0000
++++ /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/csrc/tiny_barcode_native.cpp	2026-08-12 08:51:06.738179682 +0000
+@@ -200,7 +200,9 @@
+ };
+ 
+ inline Stage3ConvBitsKernelMode stage3_convbits_kernel_mode() {
+-    // V2.6 stage3.0 speed experiment. The deployable math is unchanged:
++    // V2.7 promotes the V2.6 optional stage3 split-inner experiment to the default
++    // because the user's Windows/MSVC single-thread measurement showed lower total
++    // latency than the baseline/vector-mask order. The deployable math is unchanged:
+     // direct 3x3 INT8 MAC over uint8 activations, accumulator-threshold compare,
+     // and direct packing to two uint64 words. The split_inner path only separates
+     // the common non-padding interior pixels from the small border set to reduce
+@@ -208,16 +210,15 @@
+     // equivalent to a fixed zero-padding schedule, not a new network module.
+     const char* mode = std::getenv("TB_STAGE3_CONVBITS_KERNEL");
+     if (str_eq_ci_ascii(mode, "base") || str_eq_ci_ascii(mode, "baseline") ||
+-        str_eq_ci_ascii(mode, "old") || str_eq_ci_ascii(mode, "w16") || str_eq_ci_ascii(mode, "v25")) {
++        str_eq_ci_ascii(mode, "old") || str_eq_ci_ascii(mode, "w16") || str_eq_ci_ascii(mode, "v26_base")) {
+         return Stage3ConvBitsKernelMode::W16_BASELINE;
+     }
+     if (str_eq_ci_ascii(mode, "split") || str_eq_ci_ascii(mode, "split_inner") ||
+-        str_eq_ci_ascii(mode, "inner")) {
++        str_eq_ci_ascii(mode, "inner") || str_eq_ci_ascii(mode, "default") ||
++        str_eq_ci_ascii(mode, "v27")) {
+         return Stage3ConvBitsKernelMode::SPLIT_INNER_W16;
+     }
+-    // V2.6 default keeps the faster baseline pixel order, but uses the new
+-    // vectorized exact mask creation shared by the W16 bridge kernels.
+-    return Stage3ConvBitsKernelMode::W16_BASELINE;
++    return Stage3ConvBitsKernelMode::SPLIT_INNER_W16;
+ }
+ 
+ // Integer-only requantization used by the hot inference path.
+@@ -3458,24 +3459,24 @@
+     if (cb_mode == ConvBitsKernelMode::W16_PREEXPAND) {
+         const bool stage3_split = (stage3_convbits_kernel_mode() == Stage3ConvBitsKernelMode::SPLIT_INNER_W16);
+         if (stage2_convbits_kernel_mode() == Stage2ConvBitsKernelMode::XREUSE_W16) {
+-            if (stem_split) return stage3_split ? "AVX2 pathA_v2_6_stem_split_stage2_xreuse_w16_stage3_splitinner_singlethread" : "AVX2 pathA_v2_6_stem_split_stage2_xreuse_w16_stage3_base_singlethread";
+-            if (stem_vecq30) return stage3_split ? "AVX2 pathA_v2_6_stem_vecq30_stage2_xreuse_w16_stage3_splitinner_singlethread" : "AVX2 pathA_v2_6_stem_vecq30_stage2_xreuse_w16_stage3_base_singlethread";
+-            return stage3_split ? "AVX2 pathA_v2_6_stem_v1_stage2_xreuse_w16_stage3_splitinner_singlethread" : "AVX2 pathA_v2_6_stem_v1_stage2_xreuse_w16_stage3_base_singlethread";
+-        }
+-        if (stem_split) return stage3_split ? "AVX2 pathA_v2_6_stem_split_stage2_old_w16_stage3_splitinner_singlethread" : "AVX2 pathA_v2_6_stem_split_stage2_old_w16_stage3_base_singlethread";
+-        if (stem_vecq30) return stage3_split ? "AVX2 pathA_v2_6_stem_vecq30_stage2_old_w16_stage3_splitinner_singlethread" : "AVX2 pathA_v2_6_stem_vecq30_stage2_old_w16_stage3_base_singlethread";
+-        return stage3_split ? "AVX2 pathA_v2_6_stem_v1_stage2_old_w16_stage3_splitinner_singlethread" : "AVX2 pathA_v2_6_stem_v1_stage2_old_w16_stage3_base_singlethread";
++            if (stem_split) return stage3_split ? "AVX2 pathA_v2_7_stem_split_stage2_xreuse_w16_stage3_splitinner_singlethread" : "AVX2 pathA_v2_7_stem_split_stage2_xreuse_w16_stage3_base_singlethread";
++            if (stem_vecq30) return stage3_split ? "AVX2 pathA_v2_7_stem_vecq30_stage2_xreuse_w16_stage3_splitinner_singlethread" : "AVX2 pathA_v2_7_stem_vecq30_stage2_xreuse_w16_stage3_base_singlethread";
++            return stage3_split ? "AVX2 pathA_v2_7_stem_v1_stage2_xreuse_w16_stage3_splitinner_singlethread" : "AVX2 pathA_v2_7_stem_v1_stage2_xreuse_w16_stage3_base_singlethread";
++        }
++        if (stem_split) return stage3_split ? "AVX2 pathA_v2_7_stem_split_stage2_old_w16_stage3_splitinner_singlethread" : "AVX2 pathA_v2_7_stem_split_stage2_old_w16_stage3_base_singlethread";
++        if (stem_vecq30) return stage3_split ? "AVX2 pathA_v2_7_stem_vecq30_stage2_old_w16_stage3_splitinner_singlethread" : "AVX2 pathA_v2_7_stem_vecq30_stage2_old_w16_stage3_base_singlethread";
++        return stage3_split ? "AVX2 pathA_v2_7_stem_v1_stage2_old_w16_stage3_splitinner_singlethread" : "AVX2 pathA_v2_7_stem_v1_stage2_old_w16_stage3_base_singlethread";
+     }
+     if (cb_mode == ConvBitsKernelMode::OC8_BASELINE) {
+-        if (stem_split) return "AVX2 pathA_v2_6_stem_split_convbits_oc8_singlethread";
+-        if (stem_vecq30) return "AVX2 pathA_v2_6_stem_vecq30_convbits_oc8_singlethread";
+-        return "AVX2 pathA_v2_6_stem_v1_convbits_oc8_singlethread";
+-    }
+-    if (stem_split) return "AVX2 pathA_v2_6_stem_split_convbits_oc4_singlethread";
+-    if (stem_vecq30) return "AVX2 pathA_v2_6_stem_vecq30_convbits_oc4_singlethread";
+-    return "AVX2 pathA_v2_6_stem_v1_convbits_oc4_singlethread";
++        if (stem_split) return "AVX2 pathA_v2_7_stem_split_convbits_oc8_singlethread";
++        if (stem_vecq30) return "AVX2 pathA_v2_7_stem_vecq30_convbits_oc8_singlethread";
++        return "AVX2 pathA_v2_7_stem_v1_convbits_oc8_singlethread";
++    }
++    if (stem_split) return "AVX2 pathA_v2_7_stem_split_convbits_oc4_singlethread";
++    if (stem_vecq30) return "AVX2 pathA_v2_7_stem_vecq30_convbits_oc4_singlethread";
++    return "AVX2 pathA_v2_7_stem_v1_convbits_oc4_singlethread";
+ #else
+-    return "scalar pathA_v2_6_singlethread: scalar math fallback";
++    return "scalar pathA_v2_7_singlethread: scalar math fallback";
+ #endif
+ }
+ } // namespace tiny_barcode_native_v1
+diff -ruN '--exclude=model' '--exclude=build' '--exclude=results' '--exclude=inputs_i8_test' '--exclude=V2_7_FROM_V2_6.patch.txt' /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/patches/V2_6_FROM_V2_5.patch.txt /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/patches/V2_6_FROM_V2_5.patch.txt
+--- /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_6_windows/patches/V2_6_FROM_V2_5.patch.txt	2026-08-12 08:37:29.000000000 +0000
++++ /mnt/data/work_v27/tiny_barcode_bnn_native_cpu_pathA_v2_7_windows/patches/V2_6_FROM_V2_5.patch.txt	2026-08-12 08:50:41.114265567 +0000
+@@ -1,4 +1,4 @@
+-V2.6_FROM_V2.5
++V2.7_FROM_V2.5
+ 
+ Purpose:
+ - CPU single-thread speed-only experiment.
+@@ -14,5 +14,5 @@
+ - 17_compare_stage3_v26_optional.bat
+ 
+ New env var:
+-- TB_STAGE3_CONVBITS_KERNEL=split_inner   default V2.6 experiment
++- TB_STAGE3_CONVBITS_KERNEL=split_inner   default V2.7 experiment
+ - TB_STAGE3_CONVBITS_KERNEL=baseline      V2.5 W16 baseline

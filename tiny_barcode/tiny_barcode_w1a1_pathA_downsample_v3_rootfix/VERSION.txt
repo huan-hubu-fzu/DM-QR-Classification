@@ -1,0 +1,4 @@
+tiny_barcode_w1a1_pathA_downsample_v3_rootfix
+Date: 2026-08-12
+Purpose: clean-directory Path-A package with robust absolute path resolution.
+Main fix: training/testing scripts can be launched from any working directory; external data/FP32/BNN are resolved from the parent tinybarcode root when present.

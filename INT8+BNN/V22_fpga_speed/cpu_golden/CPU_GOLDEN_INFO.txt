@@ -1,0 +1,6 @@
+CPU GOLDEN 802
+================================================================
+Source: unchanged 09_reference_cpu/tiny_barcode_native.cpp + exact package preprocessing.
+Images: 802 real test images (401 DM + 401 QR).
+CPU-reference label accuracy on these exact images: 767/802 = 95.6359%
+This golden is used only to compare FPGA output against the unchanged CPU reference.

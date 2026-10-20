@@ -1,0 +1,53 @@
+FP32 FPGA V13 文件作用
+======================
+
+RUN_ALL_SIM_VIVADO_FPGA.bat
+  唯一运行入口；自动完成导出、HLS、Vivado、烧写、802图实测和汇总。
+
+model/export_fp32_hls.py
+  从锁定的 FP32 模型导出权重；卷积权重按完整 3x3 核对齐并打包成 288-bit ROM 字。
+
+model/fp32_weights.hpp、model/fp32_weight_*.cpp
+  导出器生成的权重声明与独立 ROM bank 编译单元。
+
+model/fp32_weight_reader.cpp
+  提供标量 Head 读取和每周期 9 个卷积权重的 288-bit 读取接口。
+
+hls/tiny_barcode_fp32_hls.cpp
+  V13 核心：单 FSM、K9 空间并行、3行分银行缓存、原位特征存储和直接 Head 累加。
+
+hls/tiny_barcode_fp32_hls.hpp
+  HLS 顶层接口声明。
+
+hls/tb_fp32.cpp
+  HLS C 仿真；核对 logits 并生成第一张图片的逐层黄金探针。
+
+hls/build_hls.tcl
+  Vivado HLS 2019.2 C 仿真与 RTL 综合脚本。
+
+rtl/tiny_barcode_mk7325fa_jtag_top.sv
+  MK7325FA JTAG-AXI 顶层、控制/状态/周期寄存器及 FP13 身份字。
+
+constraints/mk7325fa_jtag_locked.xdc
+  器件时钟和实现约束。
+
+scripts/build_fpga.tcl
+  创建 V13 Vivado 工程，综合、实现、检查资源/时序并导出 bit/ltx。
+
+scripts/program_fpga_802.tcl
+  烧写并运行 802 张真实图片；第一张先做逐层探针自检。
+
+runtime/build_cpu_golden.py
+  生成锁定 FP32 模型的 CPU golden logits。
+
+runtime/prepare_802.py
+  准备上板 manifest 与图片 HEX，临时数据只写入 results/temporary。
+
+runtime/summarize_802.py
+  比较 FPGA/CPU、生成精度/延迟/混淆矩阵和探针签名报告。
+
+runtime/config.py
+  测试路径、数量、容差、时钟和结果目录等固定参数。
+
+results/
+  所有日志、临时文件、报告与上板结果的统一输出目录；不会散落到源码目录。

@@ -1,0 +1,82 @@
+{
+  "checkpoint": "D:\\A-SHIXI\\tiny_barcode\\FP32\\checkpoints\\fp32_teacher\\fp32_teacher\\best_fp32_teacher.pth",
+  "model_config": {
+    "in_chans": 1,
+    "num_classes": 2,
+    "width": 32,
+    "activation": "hardtanh",
+    "dropout": 0.15,
+    "head_type": "multiscale_gap_spatial2",
+    "pool_size": 2,
+    "extra_blocks": 0,
+    "head_bn": true,
+    "use_residual": false,
+    "mainline": "v6_non_residual_avgmax_head_candidate"
+  },
+  "layers": [
+    {
+      "name": "stem",
+      "ci": 1,
+      "co": 32,
+      "stride": 2,
+      "weights": 288,
+      "bias": 32
+    },
+    {
+      "name": "s10",
+      "ci": 32,
+      "co": 32,
+      "stride": 1,
+      "weights": 9216,
+      "bias": 32
+    },
+    {
+      "name": "s11",
+      "ci": 32,
+      "co": 32,
+      "stride": 1,
+      "weights": 9216,
+      "bias": 32
+    },
+    {
+      "name": "s20",
+      "ci": 32,
+      "co": 64,
+      "stride": 2,
+      "weights": 18432,
+      "bias": 64
+    },
+    {
+      "name": "s21",
+      "ci": 64,
+      "co": 64,
+      "stride": 1,
+      "weights": 36864,
+      "bias": 64
+    },
+    {
+      "name": "s22",
+      "ci": 64,
+      "co": 64,
+      "stride": 1,
+      "weights": 36864,
+      "bias": 64
+    },
+    {
+      "name": "s30",
+      "ci": 64,
+      "co": 128,
+      "stride": 2,
+      "weights": 73728,
+      "bias": 128
+    },
+    {
+      "name": "s31",
+      "ci": 128,
+      "co": 128,
+      "stride": 1,
+      "weights": 147456,
+      "bias": 128
+    }
+  ]
+}

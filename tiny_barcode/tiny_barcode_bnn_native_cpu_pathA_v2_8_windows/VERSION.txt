@@ -1,0 +1,2 @@
+pathA_v2_8_windows
+CPU single-thread speed focus. Default: stem_vecq30 + stage1 baseline + stage2 old_w16 + stage3 base W16. Optional: stage1 split/split_xreuse experiments.

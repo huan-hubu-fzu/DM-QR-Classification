@@ -1,0 +1,11 @@
+BOARD_BUILD_PASSED=1
+version=V13.7_FPGA_802_FULL
+version_magic=0x56313544
+part=xc7k325tffg900-2
+top=tiny_barcode_mk7325fa_jtag_top
+model_core=LOCKED_UNCHANGED
+rtl=LOCKED_UNCHANGED
+core_clock_hz=40000000
+routed_wns_ns=9.125
+bitstream=D:/V13.7_fpga/vbuild_802/bitstream/tiny_barcode_v13_7_802.bit
+probes=D:/V13.7_fpga/vbuild_802/bitstream/tiny_barcode_v13_7_802.ltx

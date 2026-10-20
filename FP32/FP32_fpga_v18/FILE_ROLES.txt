@@ -1,0 +1,37 @@
+FP32 FPGA V18 FILE ROLES
+=======================
+
+RUN_ALL_SIM_VIVADO_FPGA.bat
+  Single click-to-run entry for weight export, HLS verification/synthesis,
+  Vivado bitstream generation and the 802-image FPGA test.
+
+hls/tiny_barcode_fp32_hls.cpp
+  V18 compute core: shared K9/II1/PE1 convolution, feedback-free stem and
+  local s10/s11 PE2.
+hls/tiny_barcode_fp32_hls.hpp
+  HLS top-level interface declaration.
+hls/tb_fp32.cpp
+  C-level bit-exact check and per-layer probe generator.
+hls/build_hls.tcl
+  HLS build with fixed device and 67.5 MHz clock target.
+
+model/export_fp32_hls.py
+  Loads the locked checkpoint, folds Conv-BN and regenerates all ROM sources.
+model/fp32_weight_*.cpp and fp32_weights.hpp
+  Generated FP32 constants and readers; do not hand-edit weight values.
+
+scripts/build_fpga.tcl
+  Creates the V18 Vivado project, checks resources/timing and exports bit/ltx.
+scripts/program_fpga_802.tcl
+  Programs the FP18 bitstream, performs preflight checks and tests 802 images.
+
+rtl/tiny_barcode_mk7325fa_jtag_top.sv
+  JTAG-AXI board wrapper, status/cycle registers and FP18 version protection.
+constraints/mk7325fa_jtag_locked.xdc
+  Board device and 67.5 MHz clock constraints.
+
+runtime/            fixed-parameter test, CPU golden and reporting scripts
+results/logs/       logs
+results/reports/    utilization and timing reports
+results/temporary/  regenerable intermediate files
+results/fpga/       timestamped final board-test results

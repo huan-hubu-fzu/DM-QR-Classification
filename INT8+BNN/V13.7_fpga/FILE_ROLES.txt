@@ -1,0 +1,128 @@
+V13.7 FPGA 802 FULL - FILE / FOLDER ROLES
+=========================================
+
+00_config\runtime_parameters.txt
+  Fixed deployment/runtime parameters. No command-line model parameters are required.
+
+00_config\locked_core_sha256.txt
+  SHA256 of the locked CNN compute core.
+
+00_config\protected_files_sha256.tsv
+  Hash manifest for the model checkpoint, exported MEM files, export script, CNN core, and JTAG top RTL.
+  tools\verify_package.py checks these before every 802 run.
+
+00_config\validated_bitstream_source.txt
+  Default location of the V13.6.1 BIT/LTX that already passed the 12-image FPGA check.
+  The one-click BAT reuses it automatically if present.
+
+00_run\10_RUN_802_FULL.bat
+  MAIN / ONLY RECOMMENDED RUN ENTRY. Verify -> reuse/build BIT -> prepare 802 -> program/run FPGA -> summarize.
+
+00_run\00_VERIFY_ONLY.bat
+  Optional package-only verification. Does not program the FPGA.
+
+00_source_model\best_bnn_qat.pth
+  Locked trained INT8+BNN model checkpoint. Unchanged from the uploaded project.
+
+01_export_fpga_mem\export_int8_bnn_pathA_mem.py
+  Original FPGA parameter export script. Unchanged.
+
+01_test_images\DM\batch\*.jpg
+  401 real DM test images.
+
+01_test_images\QR\batch\*.jpg
+  401 real QR test images.
+
+02_mem\*.mem
+  FPGA inference parameters: INT8 weights, BNN packed weights, requant multipliers/biases, thresholds, and head parameters.
+  All MEM files are unchanged and hash-protected.
+
+02_mem\summary.json
+  Export summary associated with the FPGA MEM parameters.
+
+03_rtl\tiny_barcode_int8_bnn_core.sv
+  LOCKED CNN compute core. This is the actual INT8+W1A1 network RTL. Unchanged.
+
+03_rtl\tiny_barcode_mk7325fa_jtag_top.sv
+  Existing FPGA/JTAG wrapper, staging RAM interface, control/status registers, and CNN-core connection. Unchanged.
+
+04_tb\tb_tiny_barcode_int8_bnn_core.sv
+  Original RTL testbench.
+
+04_tb\tb_tiny_barcode_int8_bnn_core_fast.sv
+  Original fast RTL testbench.
+
+05_vivado\constraints\mk7325fa_jtag_locked.xdc
+  Board timing/pin constraints copied directly from the already used V13.6.1 constraint file.
+
+05_vivado\scripts\build_fpga_802.tcl
+  Builds the unchanged RTL for xc7k325tffg900-2 and writes BIT/LTX into vbuild_802\bitstream.
+  Used only when a reusable validated BIT/LTX is not available.
+
+05_vivado\scripts\program_run_802.tcl
+  Programs the FPGA and runs 802 images. Uses the validated V13.6.1 rule:
+  reverse 32-bit WORD order inside each 256-word JTAG write only.
+  It does NOT run the old per-image staging/CRC debug checks.
+
+06_results\temporary_802\
+  TEMPORARY files generated on every run: 802 packed HEX files, manifest.tsv, LAST_RESULT_DIR.txt.
+  Safe to delete; prepare_802.py recreates it.
+
+06_results\fpga_802\YYYYMMDD_HHMMSS\
+  PERMANENT output for one full FPGA run. Every run gets a separate folder.
+
+06_results\fpga_802\LATEST_802_SUMMARY.txt
+  Copy of the latest human-readable full report.
+
+06_results\fpga_802\LATEST_802_RESULT.txt
+  Path of the newest timestamped result folder.
+
+06_results\runtime_logs\
+  Latest Vivado batch build/run log and journal. These are operational logs, not model outputs.
+
+06_results\vivado_reports\
+  Synthesis/implementation utilization, DRC, and timing reports when a build is performed.
+
+07_docs\MODEL_AND_DEPLOYMENT_LOCK.txt
+  Explicit statement of the locked model structure and FPGA deployment rules.
+
+07_docs\RUN_802_STEPS.txt
+  Exact user run instructions.
+
+08_jtag_runtime\config.py
+  All fixed 802 runtime parameters and result paths.
+
+08_jtag_runtime\preprocess.py
+  Exact grayscale resize + INT8 input quantization used by the current deployment path. Unchanged from V13.6.1.
+
+08_jtag_runtime\prepare_802.py
+  Converts all 802 images to 4096 x 32-bit-word HEX payloads and writes the manifest.
+
+08_jtag_runtime\summarize_802.py
+  Produces the final accuracy, confusion matrix, FPGA-vs-CPU comparison, logit-error statistics, latency statistics,
+  wrong-sample folders, JSON summary, and human-readable report.
+
+08_jtag_runtime\requirements.txt
+  Python dependencies: numpy and Pillow.
+
+09_reference_cpu\tiny_barcode_native.cpp
+  Unchanged native C++ reference implementation of the current INT8+BNN model.
+
+09_reference_cpu\tiny_barcode_native.h
+  Native reference API and result structures.
+
+09_reference_cpu\tiny_barcode_native_params.h
+  Native C++ model parameters associated with the current model.
+
+10_cpu_golden\cpu_golden_802.tsv
+  Full 802-image CPU golden: class + two logits + preprocessed-input CRC for each image.
+  Generated from the unchanged native C++ reference and exact images in this package.
+
+10_cpu_golden\CPU_GOLDEN_INFO.txt
+  CPU-golden provenance and baseline accuracy on this exact packaged dataset.
+
+tools\verify_package.py
+  Pre-run protection: verifies required files, protected SHA256 values, 401+401 dataset count, and 802-row CPU golden.
+
+vbuild_802\   (generated after running)
+  Generated Vivado project, BIT/LTX, and board-ready marker. This entire folder is version-local generated output.

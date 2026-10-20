@@ -1,0 +1,49 @@
+RUN_ALL_SIM_VIVADO_FPGA.bat
+  唯一运行入口：权重导出、HLS验证、Vivado构建、802张上板和汇总。
+
+model/
+  export_fp32_hls.py       从原始 checkpoint 严格加载模型并折叠 BN。
+  make_hls_test_vector.py  生成 HLS C 仿真的真实图片和 PyTorch logits。
+  fp32_weights.hpp         FP32 权重ROM bank及偏置数组的轻量声明头文件。
+  fp32_weight_*.cpp        以最多16384项为一组保存334018个FP32常数，规避HLS 2019.2老GCC崩溃。
+  fp32_weight_reader.cpp   根据层号和权重地址选择对应ROM bank，数学权重顺序不变。
+  model_manifest.json      各层通道、步幅、权重数以及原始模型配置。
+
+hls/
+  tiny_barcode_fp32_hls.cpp/.hpp  完整 FP32 CNN；行缓存、原地层执行、池化和分类头。
+  tb_fp32.cpp                    HLS C 仿真测试程序。
+  build_hls.tcl                  Vivado HLS 2019.2 构建脚本。
+  testdata/                      固定单图验证输入和 PyTorch golden。
+
+rtl/
+  tiny_barcode_mk7325fa_jtag_top.sv  板级时钟、JTAG-AXI、输入流和结果寄存器封装。
+
+constraints/
+  mk7325fa_jtag_locked.xdc  已验证的 MK7325FA 时钟、按键和 LED 约束。
+
+scripts/
+  build_fpga.tcl        创建短路径 Vivado 工程、IP、bitstream 和资源/时序报告。
+  program_fpga_802.tcl  下载 bitstream，通过 JTAG 实测 802 张图并记录原始结果。
+
+runtime/
+  config.py             所有固定路径、模型输入、时钟和容差参数。
+  preprocess.py         与 FP32 ONNX 一致的 resize，并打包原始 uint8 输入。
+  build_cpu_golden.py   将现有 FP32 ONNX 802 结果转换为本工程 golden。
+  prepare_802.py        生成 results/temporary/manifest.tsv 和 image_hex。
+  summarize_802.py      比较 FPGA/CPU、计算准确率与时延并输出正式报告。
+
+cpu_golden/
+  fp32_onnx_predictions.csv  原 CPU ONNX 推理结果副本。
+  cpu_golden_802.tsv          固定顺序、CRC、分类和 FP32 logits golden。
+
+01_test_images/
+  401 张 DM + 401 张 QR 实测图片。
+
+results/
+  logs/       HLS、Vivado、FPGA 流程日志。
+  reports/    综合、实现、资源和时序报告。
+  temporary/ 每次运行自动重建的临时输入。
+  fpga/       每次上板的时间戳结果目录及最新结果指针。
+
+build/
+  HLS/Vivado 自动生成目录及最终 bitstream；不放手工源代码。

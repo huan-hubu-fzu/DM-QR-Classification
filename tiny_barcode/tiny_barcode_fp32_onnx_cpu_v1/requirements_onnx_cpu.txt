@@ -1,0 +1,7 @@
+# CPU FP32 ONNX export + inference benchmark requirements
+# Keep PyTorch version compatible with the environment that trained the checkpoint.
+numpy>=1.23
+Pillow>=9.0
+torch>=1.13
+onnx>=1.15
+onnxruntime>=1.18

@@ -1,0 +1,42 @@
+V23.1文件作用
+=============
+
+RUN_ALL_SIM_VIVADO_FPGA.bat
+  唯一顶层入口；逐层仿真通过后才执行Vivado构建、烧写和802图实测。
+
+rtl/tiny_barcode_int8_bnn_core.sv
+  V23.1单FSM核心；保留SIMD8xPE4、BNN64xPE4和PIX2，并将每个激活bank拆成
+  独立Vivado 2019.2兼容RAM模板。
+
+rtl/tiny_barcode_mk7325fa_jtag_top.sv
+  JTAG-AXI板级接口、67.5 MHz时钟、周期/版本寄存器；身份字为V23F。
+
+tb/tiny_barcode_v19_golden_core.sv
+  已冻结的bit-exact黄金RTL，只用于仿真对照，不参与最终综合。
+
+tb/tb_compare_v19_v20_layers.sv
+  对比黄金RTL和V23.1的所有中间层、head、logits与分类；旧文件名仅为避免复制。
+
+scripts/verify_sim.bat
+  内部逐层验证脚本；由顶层BAT自动调用。
+
+scripts/build_fpga.tcl
+  创建独立V23.1 Vivado工程，执行综合、实现、资源/时序门禁并导出bit/ltx。
+
+scripts/retry_impl_performance.tcl
+  仅在初次实现存在很小负裕量时，复用综合结果重跑性能实现策略。
+
+scripts/program_fpga_802.tcl
+  检查V23F身份字，烧写并运行802张图片，记录核心和逐层周期。
+
+model/
+  锁定的模型权重、量化参数和MEM文件；V23.1未修改数学数据。
+
+runtime/
+  测试集准备、CPU golden、图片打包和802图汇总程序。
+
+build/
+  运行后生成的Vivado工程、bitstream和中间产物。
+
+results/
+  日志、资源/时序报告、临时文件和带时间戳的上板结果。
